@@ -47,4 +47,4 @@ FROM nodebb
 COPY --from=assets --chown=1001:1001 /usr/src/app/build/ /usr/src/app/build/
 ENV NODE_ENV=production
 EXPOSE 4567
-ENTRYPOINT ["tini", "--", "/opt/railway/entrypoint.sh"]
+ENTRYPOINT ["tini", "-s", "--", "/opt/railway/entrypoint.sh"]
