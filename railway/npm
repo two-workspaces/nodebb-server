@@ -1,0 +1,10 @@
+#!/bin/bash
+# Railway wrapper: stands in for npm in NodeBB's process. The admin panel installs a plugin with
+#   npm install NAME@VERSION --save --ignore-scripts
+# into /usr/src/app/node_modules, which a redeploy throws away (and npm would check about a
+# thousand packages, more than a small plan has memory for). plugins.js puts the plugin into
+# its own folder on the volume instead and links it. Everything else goes to the real npm.
+if { [ "$1" = install ] || [ "$1" = uninstall ]; } && [[ "$2" =~ ^(@[A-Za-z0-9_-]+/)?nodebb-(theme|plugin|widget|rewards)- ]]; then
+  exec node --max-old-space-size=64 /opt/railway/plugins.js "$1" "$2"
+fi
+exec /usr/local/bin/npm "$@"

@@ -1,0 +1,8 @@
+{
+  "name": "NodeBB",
+  "short_name": "NodeBB Server",
+  "description": "Community forum with live updates, chat and plugins, on Postgres",
+  "category": "Other",
+  "image": "https://raw.githubusercontent.com/two-workspaces/nodebb-server/main/icon.svg",
+  "card_desc": "NodeBB 4 forum on a private Postgres: administrator created before the forum goes public, sign-up closed until you open it, plugins and uploads kept on a volume."
+}
