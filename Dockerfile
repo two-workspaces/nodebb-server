@@ -12,6 +12,7 @@ COPY railway/ /opt/railway/
 #  - a visitor can ask for any colour skin; a missing one is built one at a time.
 #  - the Harmony theme compiles all 26 skins again on every start of a machine with more than
 #    two CPUs, which a 0.5 GB plan doesn't survive. They are in the image already.
+#  - uploaded photos are processed one after the other, and on 0.5 GB the largest are refused.
 #  - webpack would start a helper per CPU, and Railway's machines have dozens.
 RUN set -eux; \
     edit() { test "$(grep -cF -- "$2" "$1")" = 1; node -e 'const fs=require("fs");const [f,a,b]=process.argv.slice(1);fs.writeFileSync(f,fs.readFileSync(f,"utf8").split(a).join(b))' "$1" "$2" "$3"; }; \
@@ -20,11 +21,12 @@ RUN set -eux; \
     edit src/middleware/index.js "const [ltr, rtl] = await meta.css.buildBundle(targetSkin, true);" "const [ltr, rtl] = await require('/opt/railway/skins.js').build(targetSkin, meta.css);"; \
     edit node_modules/nodebb-theme-harmony/library.js "setTimeout(buildSkins, 0);" "// skins are compiled in the image build"; \
     edit webpack.prod.js "new MinimizerPlugin({" "new MinimizerPlugin({ parallel: 2,"; \
+    edit src/image.js "const image = module.exports;" "const image = module.exports; require('/opt/railway/images.js').takeTurns(require('sharp'));"; \
+    edit src/image.js "if (result.width > meta.config.rejectImageWidth" "if (require('/opt/railway/images.js').tooLarge(result) || result.width > meta.config.rejectImageWidth"; \
     mkdir -p /opt/railway/bin; mv /opt/railway/npm /opt/railway/bin/npm; \
     chmod 0755 /opt/railway/bin/npm /opt/railway/entrypoint.sh; \
     bash -n /opt/railway/entrypoint.sh; \
-    for f in /opt/railway/*.js; do node --check "$f"; done; \
-    rm -f setup.json
+    for f in /opt/railway/*.js; do node --check "$f"; done
 
 # NodeBB compiles its pages (JavaScript, 27 colour skins, templates) into build/, which takes
 # 0.5 GB of memory and a minute. Done here once, against a throwaway database.

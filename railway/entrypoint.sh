@@ -105,6 +105,8 @@ fi
 heap=1536
 if small 900; then heap=260; elif small 1900; then heap=560; elif small 3900; then heap=1024; fi
 export UV_THREADPOOL_SIZE="${UV_THREADPOOL_SIZE:-4}"
+# give the memory of a processed photo back straight away instead of keeping it for the next
+export MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-2}" MALLOC_MMAP_THRESHOLD_="${MALLOC_MMAP_THRESHOLD_:-131072}"
 
 fails=0
 rm -f "$NODEBB_RUN/rebuild" "$NODEBB_RUN/restart"
