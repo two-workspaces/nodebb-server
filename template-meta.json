@@ -5,5 +5,6 @@
   "category": "Other",
   "image": "https://raw.githubusercontent.com/two-workspaces/nodebb-server/main/icon.svg",
   "card_desc": "NodeBB 4 forum on a private Postgres: administrator created before the forum goes public, sign-up closed until you open it, plugins and uploads kept on a volume.",
-  "id": "e3e819e3-34e2-4ee2-8283-96f1d71d4c13"
+  "id": "e3e819e3-34e2-4ee2-8283-96f1d71d4c13",
+  "published": true
 }
